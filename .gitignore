@@ -1,0 +1,12 @@
+.DS_Store
+.env*
+*.json
+*.zip
+*.txt
+!fonts/*-OFL.txt
+*.png
+!apple-touch-icon.png
+!favicon-32.png
+!icon-192.png
+!icon-512.png
+!icon-maskable-512.png
