@@ -156,7 +156,7 @@ h1{font:700 46px/1 Caveat,'Comic Sans MS',cursive;letter-spacing:.01em;margin-to
 .week{display:flex;margin-top:14px;padding:8px 4px;border-radius:20px;background:var(--glass)}
 .wd{flex:1;text-align:center;font-size:11px;font-weight:800;color:var(--mut)}
 .wd i{display:grid;place-items:center;width:28px;height:28px;margin:3px auto 0;border-radius:50%;background:var(--soft2);font-style:normal;font-size:12px;font-weight:900;color:var(--onacc)}
-.wd i.on{background:var(--acc)}.wd i.on:empty::after{content:'';width:10px;height:5px;border-left:2.6px solid currentColor;border-bottom:2.6px solid currentColor;border-radius:1px;transform:translateY(-1px) rotate(-45deg)}
+.wd i.on{background:var(--acc)}
 .wd.tod{color:var(--ink)}.wd.tod i{box-shadow:0 0 0 2px var(--solid),0 0 0 3.5px var(--acc)}
 .today{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tchip{background:var(--solid);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;box-shadow:var(--shadow-s)}
@@ -1216,7 +1216,7 @@ function week(id,day){
   let h='';
   for(let i=6;i>=0;i--){const k=addD(day,-i),d=fromKey(k),n=D.entries.filter(x=>x.hw===id&&x.date===k).length;
     const pop=S.pop&&S.pop.hw===id&&S.pop.date===k?' pop':'',tick=!(tpl(id)||{fields:[]}).fields.length,lab=`${WDL[d.getDay()]}, ${d.getDate()} ${MG[d.getMonth()]}: `+(n?n+' '+plural(n,P_ENT):'нет записей');
-    h+=n||!tick?`<button class="wd ${i===0?'tod':''}" data-a="jday" data-id="${e(id)}" data-d="${k}" aria-label="${lab}${n?'':', добавить'}">${WDS[d.getDay()]}<i class="${n?'on':''}${pop}">${n>1?n:''}</i></button>`
+    h+=n||!tick?`<button class="wd ${i===0?'tod':''}" data-a="jday" data-id="${e(id)}" data-d="${k}" aria-label="${lab}${n?'':', добавить'}">${WDS[d.getDay()]}<i class="${n?'on':''}${pop}">${n||''}</i></button>`
       :`<div class="wd ${i===0?'tod':''}">${WDS[d.getDay()]}<i class="${pop}"></i></div>`}
   return h;
 }
